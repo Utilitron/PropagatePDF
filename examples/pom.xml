@@ -9,31 +9,24 @@
         <groupId>io.propagatepdf</groupId>
         <artifactId>propagatepdf-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>propagatepdf-examples</artifactId>
     <packaging>pom</packaging>
 
-    <name>PropagatePDF Examples</name>
+    <name>PropagatePDF :: Examples</name>
     <description>
-        Runnable examples demonstrating PropagatePDF usage patterns.
-        These modules are NOT published to Maven Central (see deploy.skip).
-        They exist to verify the public API works end-to-end and to serve
-        as copy-pasteable starting points for users.
+        Programs that show how to use PropagatePDF. They are not published.
     </description>
 
     <modules>
-        <!--
         <module>invoice-example</module>
         <module>report-example</module>
-        -->
     </modules>
 
     <properties>
-        <!-- Examples are never deployed -->
         <maven.deploy.skip>true</maven.deploy.skip>
-        <maven.install.skip>false</maven.install.skip>
+        <skipPublishing>true</skipPublishing>
     </properties>
 
 </project>

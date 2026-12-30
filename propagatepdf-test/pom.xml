@@ -9,55 +9,41 @@
         <groupId>io.propagatepdf</groupId>
         <artifactId>propagatepdf-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>propagatepdf-test</artifactId>
-    <packaging>jar</packaging>
 
-    <name>PropagatePDF Test Utilities</name>
+    <name>PropagatePDF :: Test Support</name>
     <description>
-        Testing helpers for projects that generate PDFs with PropagatePDF.
-        Provides:
-        - LayoutSnapshot: deterministic layout-tree snapshot assertions
-        - PdfAssertions: AssertJ extension for inspecting rendered PDFs
-        (page count, text extraction, image count, etc.)
-        - DocumentFixtures: ready-made test document builders
-
-        Add this as a 'test' scope dependency. It intentionally does NOT
-        re-export propagatepdf-pdfbox — tests that need PDF rendering should
-        declare that dependency themselves so the dep graph stays honest.
+        Sample documents, assertions and layout snapshots for testing code that builds documents.
+        This module also holds the tests of the core and PDFBox modules.
     </description>
 
     <dependencies>
-
         <dependency>
             <groupId>io.propagatepdf</groupId>
             <artifactId>propagatepdf-core</artifactId>
         </dependency>
-
-        <!-- PDFBox needed to parse rendered output in assertions -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
         </dependency>
-
-        <!-- JUnit 5 is a compile-scope dep here (it's the test module) -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <!-- compile scope intentional: this module IS the test support -->
-        </dependency>
+        <!-- Part of this module's own API, so not only for its tests -->
         <dependency>
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
+            <scope>compile</scope>
         </dependency>
-
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
+            <groupId>io.propagatepdf</groupId>
+            <artifactId>propagatepdf-pdfbox</artifactId>
+            <scope>test</scope>
         </dependency>
-
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
 </project>

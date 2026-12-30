@@ -12,12 +12,17 @@
 
     <name>PropagatePDF BOM</name>
     <description>
-        Bill of Materials for PropagatePDF.
-        Import this POM in dependencyManagement to align versions.
+        Versions of all PropagatePDF modules and the PDFBox version they are tested with.
+        Import it in dependencyManagement with type pom and scope import.
     </description>
+
+    <properties>
+        <pdfbox.version>3.0.8</pdfbox.version>
+    </properties>
 
     <dependencyManagement>
         <dependencies>
+
             <dependency>
                 <groupId>io.propagatepdf</groupId>
                 <artifactId>propagatepdf-core</artifactId>
@@ -35,8 +40,24 @@
             </dependency>
             <dependency>
                 <groupId>io.propagatepdf</groupId>
+                <artifactId>propagatepdf-spring-boot-autoconfigure</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.propagatepdf</groupId>
                 <artifactId>propagatepdf-spring-boot-starter</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>fontbox</artifactId>
+                <version>${pdfbox.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
