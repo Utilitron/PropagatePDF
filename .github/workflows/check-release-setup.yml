@@ -40,7 +40,8 @@ jobs:
           FINGERPRINT: 8DD38F4235C3A5B679D3D08BF37E995799DD58AC
         run: |
           # Signs as a release does. The enforcer would refuse the snapshot version
-          mvn -B -ntp -N verify -Prelease,central -DskipTests -Denforcer.skip=true
+          # Not -N: the parent imports the BOM, which Maven then only finds if it has read the modules
+          mvn -B -ntp -pl . verify -Prelease,central -DskipTests -Denforcer.skip=true
           # A new key does not reach all of the key server's machines at once
           curl -sSf --retry 8 --retry-delay 5 --retry-all-errors "https://keyserver.ubuntu.com/pks/lookup?op=get&options=mr&search=0x$FINGERPRINT" | gpg --batch --import
           signatures=$(find target -name '*.asc')
