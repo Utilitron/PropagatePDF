@@ -8,13 +8,13 @@ It needs Java 21 and no framework. A starter for Spring Boot is available.
 
 ## Getting started
 
-Install the library in your local Maven repository with `mvn install`, then add:
+Add the library to your `pom.xml`:
 
 ```xml
 <dependency>
-    <groupId>io.propagatepdf</groupId>
+    <groupId>io.github.utilitron</groupId>
     <artifactId>propagatepdf-pdfbox</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
 </dependency>
 ```
 
