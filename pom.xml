@@ -5,9 +5,9 @@
                              https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.propagatepdf</groupId>
+    <groupId>io.github.utilitron</groupId>
     <artifactId>propagatepdf-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <packaging>pom</packaging>
 
     <name>PropagatePDF Parent</name>
@@ -17,28 +17,28 @@
         built on Apache PDFBox.
     </description>
 
+    <url>https://github.com/Utilitron/PropagatePDF</url>
+
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
             <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
-            <distribution>repo</distribution>
         </license>
     </licenses>
 
-    <scm>
-        <connection>scm:git:git://github.com/Utilitron/PropagatePDF.git</connection>
-        <developerConnection>scm:git:ssh://github.com/Utilitron/PropagatePDF.git</developerConnection>
-        <url>https://github.com/Utilitron/propagatepdf</url>
-        <tag>HEAD</tag>
-    </scm>
-
     <developers>
         <developer>
-            <id>maintainer</id>
-            <name>PropagatePDF Maintainers</name>
-            <url>https://github.com/Utilitron/PropagatePDF/graphs/contributors</url>
+            <id>Utilitron</id>
+            <name>Erik Ashcraft</name>
+            <url>https://github.com/Utilitron</url>
         </developer>
     </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/Utilitron/PropagatePDF.git</connection>
+        <developerConnection>scm:git:git@github.com:Utilitron/PropagatePDF.git</developerConnection>
+        <url>https://github.com/Utilitron/PropagatePDF</url>
+    </scm>
 
     <modules>
         <module>propagatepdf-bom</module>
@@ -65,10 +65,6 @@
 
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.3.1</maven-surefire-plugin.version>
-        <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
-        <maven-javadoc-plugin.version>3.8.0</maven-javadoc-plugin.version>
-        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
-        <central-publishing-plugin.version>0.12.0</central-publishing-plugin.version>
         <jacoco-plugin.version>0.8.12</jacoco-plugin.version>
     </properties>
 
@@ -76,7 +72,7 @@
         <dependencies>
 
             <dependency>
-                <groupId>io.propagatepdf</groupId>
+                <groupId>io.github.utilitron</groupId>
                 <artifactId>propagatepdf-bom</artifactId>
                 <version>${project.version}</version>
                 <type>pom</type>
@@ -141,34 +137,6 @@
                 </plugin>
 
                 <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-source-plugin</artifactId>
-                    <version>${maven-source-plugin.version}</version>
-                    <executions>
-                        <execution>
-                            <id>attach-sources</id>
-                            <goals><goal>jar-no-fork</goal></goals>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-javadoc-plugin</artifactId>
-                    <version>${maven-javadoc-plugin.version}</version>
-                    <configuration>
-                        <doclint>none</doclint>
-                        <quiet>true</quiet>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <id>attach-javadocs</id>
-                            <goals><goal>jar</goal></goals>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>${jacoco-plugin.version}</version>
@@ -182,22 +150,6 @@
                             <goals><goal>report</goal></goals>
                         </execution>
                     </executions>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-gpg-plugin</artifactId>
-                    <version>${maven-gpg-plugin.version}</version>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.sonatype.central</groupId>
-                    <artifactId>central-publishing-maven-plugin</artifactId>
-                    <version>${central-publishing-plugin.version}</version>
-                    <extensions>true</extensions>
-                    <configuration>
-                        <publishingServerId>central</publishingServerId>
-                    </configuration>
                 </plugin>
 
             </plugins>
@@ -216,7 +168,7 @@
     </build>
 
     <profiles>
-        <!-- Signs the jars and uploads them to Maven Central: mvn deploy -P release -->
+        <!-- Adds the sources and javadoc jars: mvn clean verify -Prelease -->
         <profile>
             <id>release</id>
             <build>
@@ -224,32 +176,86 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
+                        <version>3.4.0</version>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.12.0</version>
+                        <configuration>
+                            <doclint>none</doclint>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!-- Signs the release and uploads it to Maven Central, see RELEASING.md: mvn clean deploy -Prelease,central -->
+        <profile>
+            <id>central</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <version>3.6.2</version>
+                        <executions>
+                            <execution>
+                                <id>check-release</id>
+                                <goals>
+                                    <goal>enforce</goal>
+                                </goals>
+                                <configuration>
+                                    <rules>
+                                        <requireReleaseVersion/>
+                                        <requireReleaseDeps/>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                        </executions>
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <configuration>
+                            <!-- Reads the key from MAVEN_GPG_KEY and its passphrase from MAVEN_GPG_PASSPHRASE -->
+                            <signer>bc</signer>
+                        </configuration>
                         <executions>
                             <execution>
                                 <id>sign-artifacts</id>
-                                <phase>verify</phase>
-                                <goals><goal>sign</goal></goals>
-                                <configuration>
-                                    <!-- The passphrase comes from the variable MAVEN_GPG_PASSPHRASE -->
-                                    <gpgArguments>
-                                        <arg>--pinentry-mode</arg>
-                                        <arg>loopback</arg>
-                                    </gpgArguments>
-                                </configuration>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
                             </execution>
                         </executions>
                     </plugin>
                     <plugin>
                         <groupId>org.sonatype.central</groupId>
                         <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <!-- The upload waits at central.sonatype.com until someone presses Publish -->
+                            <autoPublish>false</autoPublish>
+                        </configuration>
                     </plugin>
                 </plugins>
             </build>

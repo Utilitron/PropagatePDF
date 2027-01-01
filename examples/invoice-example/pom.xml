@@ -6,9 +6,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.propagatepdf</groupId>
+        <groupId>io.github.utilitron</groupId>
         <artifactId>propagatepdf-examples</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.1.0</version>
     </parent>
 
     <artifactId>propagatepdf-example-invoice</artifactId>
@@ -20,7 +20,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>io.propagatepdf</groupId>
+            <groupId>io.github.utilitron</groupId>
             <artifactId>propagatepdf-pdfbox</artifactId>
         </dependency>
     </dependencies>

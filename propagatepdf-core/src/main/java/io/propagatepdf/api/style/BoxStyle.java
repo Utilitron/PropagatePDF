@@ -35,7 +35,7 @@ public record BoxStyle(
 
     /** Width left for the content. */
     public float innerWidth(float availableWidth) {
-        return availableWidth - padding.horizontal() - margin.horizontal();
+        return Math.max(availableWidth - padding.horizontal() - margin.horizontal(), 0f);
     }
 
     /** Height that the padding and the margin add to the content. */
