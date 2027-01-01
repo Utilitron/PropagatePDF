@@ -1,5 +1,6 @@
 package io.propagatepdf.engine.layout;
 
+import io.propagatepdf.api.Image;
 import io.propagatepdf.api.Pdf;
 import io.propagatepdf.api.builder.PageBuilder;
 import io.propagatepdf.api.style.Color;
@@ -10,6 +11,9 @@ import io.propagatepdf.model.geometry.ResolvedFragment.*;
 import io.propagatepdf.model.geometry.ResolvedPage;
 import org.junit.jupiter.api.Test;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -56,6 +60,24 @@ class PageLayoutTest {
             for (var span : line.spans()) width += FontMetrics.stub().stringWidth(span.text(), span.style());
             assertThat(width).isLessThanOrEqualTo(line.width() + 0.01f);
         }
+    }
+
+    @Test
+    void contentOfACellNarrowerThanItsPaddingHasNoNegativeSize() throws Exception {
+        var png = new ByteArrayOutputStream();
+        ImageIO.write(new BufferedImage(50, 40, BufferedImage.TYPE_INT_RGB), "png", png);
+        var page = layOut(p -> p.table(table -> {
+            table.columns(columns -> columns.fixed(1).fixed(500)).cellPadding(5);
+            table.body(body -> {
+                body.cell().image(Image.of(png.toByteArray()));
+                body.cell().text("beside it");
+            });
+        })).get(0);
+
+        assertThat(all(page, DrawImage.class)).singleElement().satisfies(image -> {
+            assertThat(image.width()).isNotNegative();
+            assertThat(image.height()).isNotNegative();
+        });
     }
 
     @Test
